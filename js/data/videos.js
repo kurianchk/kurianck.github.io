@@ -2,12 +2,6 @@
 //   id        the part after "watch?v=" in the YouTube link
 //   chapters  the bullet points; `at` is where each one starts, in seconds
 
-export const profile = {
-  name: 'Kurian C Kurian',
-  youtube: 'https://www.youtube.com/channel/UCHafoAYDIwwWg4vBaUbI__w/',
-  linkedin: 'https://www.linkedin.com/in/kurian-c-kurian-b61515292',
-};
-
 export const videos = [
   {
     id: 'zE9_wJsP2-I',

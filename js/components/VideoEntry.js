@@ -16,7 +16,7 @@ export default {
     <article class="video" :aria-labelledby="'title-' + video.id">
       <div class="video__main">
         <VideoPlayer ref="player" :id="video.id" :title="video.title" @time="time = $event" />
-        <h2 :id="'title-' + video.id">{{ video.title }}</h2>
+        <h3 :id="'title-' + video.id">{{ video.title }}</h3>
         <p>{{ video.summary }}</p>
       </div>
       <ChapterList :video-id="video.id" :chapters="video.chapters" :time="time" @select="player.playFrom($event)" />

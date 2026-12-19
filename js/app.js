@@ -1,19 +1,18 @@
 import { createApp } from 'vue';
 import SiteHeader from './components/SiteHeader.js';
-import VideoEntry from './components/VideoEntry.js';
-import { profile, videos } from './data/videos.js';
+import ProfileSummary from './components/ProfileSummary.js';
+import VideoSection from './components/VideoSection.js';
+import { profile } from './data/profile.js';
+import { videos } from './data/videos.js';
 
 createApp({
-  components: { SiteHeader, VideoEntry },
+  components: { SiteHeader, ProfileSummary, VideoSection },
   setup: () => ({ profile, videos }),
   template: `
     <SiteHeader :profile="profile" />
     <main>
-      <VideoEntry v-for="video in videos" :key="video.id" :video="video" />
+      <ProfileSummary :profile="profile" />
+      <VideoSection :videos="videos" />
     </main>
-    <footer class="site-footer">
-      <a :href="profile.youtube">All videos on YouTube</a>
-      <a :href="profile.linkedin">LinkedIn</a>
-    </footer>
   `,
 }).mount('#app');

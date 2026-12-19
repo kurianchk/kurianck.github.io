@@ -1,6 +1,10 @@
 # kurianck.github.io
 
-A static page of my YouTube animations, built with Vue 3. There is no build step.
+A short professional profile with a collapsible section of my YouTube animations, built with Vue 3. There is no build step.
+
+## Edit the profile
+
+The headline, summary, interests and links are in `js/data/profile.js`.
 
 ## Add a video
 
