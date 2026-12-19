@@ -1,0 +1,109 @@
+/* Colours come from the materials in the fabrication video. */
+:root {
+  --n: #82add8;
+  --n-plus: #2f5fb8;
+  --p: #dc8a8c;
+  --oxide: #6fae9d;
+  --metal: #8b9096;
+  --ground: #f5f8f7;
+  --ink: #1b2a2b;
+  --muted: #506163;
+  --line: #cfdad7;
+  --link: #24509f;
+  --highlight: #deebe7;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1rem/1.55 "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+h1, h2, p, ul { margin: 0; }
+h1, h2 { line-height: 1.15; text-wrap: balance; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--n-plus); outline-offset: 3px; }
+
+.site-header__inner,
+main,
+.site-footer {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+.site-header__inner { padding-block: 3rem 2.5rem; }
+.site-header h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 600; letter-spacing: -0.015em; }
+.site-header p { margin-top: 0.75rem; max-width: 34rem; font-size: 1.2rem; color: var(--muted); }
+.site-header nav,
+.site-footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.site-header nav { margin-top: 1.25rem; font-size: 1.1rem; }
+.cross-section { display: block; width: 100%; height: 130px; }
+
+.video {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  padding-block: 4rem;
+}
+.video + .video { border-top: 1px solid var(--line); }
+.video__main { position: sticky; top: 1.5rem; }
+.video h2 { margin-top: 1.25rem; font-size: 1.9rem; font-weight: 600; }
+.video__main > p { margin-top: 0.5rem; max-width: 62ch; font-size: 1.1rem; color: var(--muted); }
+
+.player { position: relative; aspect-ratio: 16 / 9; background: #14181b; scroll-margin-top: 1rem; }
+.player__mount, .player iframe, .player__poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.player iframe { border: 0; }
+.player__poster { padding: 0; border: 0; background: none; cursor: pointer; }
+.player__poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.player__play {
+  position: absolute;
+  inset: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: auto;
+  padding: 1rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--n-plus);
+}
+.player__poster:hover .player__play { background: var(--n-plus); color: #fff; }
+.player__error { position: absolute; inset: auto 0 0; padding: 0.75rem 1rem; background: #fff; }
+
+.chapters { padding: 0; list-style: none; }
+.chapters li { position: relative; padding: 0.6rem 0.75rem 0.6rem 1.75rem; }
+.chapters li::before {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  top: 1.15rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--oxide);
+}
+.chapters li.is-current { background: var(--highlight); }
+.chapters li.is-current::before { background: var(--n-plus); }
+.chapters a { display: flex; gap: 0.75rem; font-size: 1.1rem; text-decoration: none; }
+.chapters__time { min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.chapters__title { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; }
+.chapters a:hover .chapters__title { text-decoration-thickness: 2px; }
+.chapters p { color: var(--muted); }
+
+.site-footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
+.fallback { padding: 2rem; }
+
+@media (max-width: 52rem) {
+  .site-header__inner { padding-block: 2rem; }
+  .cross-section { height: 60px; }
+  .video { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 2rem; }
+  .video__main { display: contents; }
+  /* Keep the player in view while tapping through the bullet points. */
+  .player { position: sticky; top: 0; z-index: 1; margin-inline: -1.25rem; }
+  .video h2 { margin-top: 0; font-size: 1.6rem; }
+  .video__main > p { margin-top: -1rem; }
+}
