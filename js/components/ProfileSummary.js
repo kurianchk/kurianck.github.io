@@ -1,22 +1,20 @@
-/** The headline and abstract, followed by one card per professional interest. */
+import InfoCard from './InfoCard.js';
+
+/** The headline and abstract, followed by cards for interests and projects. */
 export default {
   name: 'ProfileSummary',
+  components: { InfoCard },
   props: { profile: { type: Object, required: true } },
   template: `
     <h1>{{ profile.headline }}</h1>
     <p class="about">{{ profile.about }}</p>
     <section aria-labelledby="interests-title">
       <h2 id="interests-title" class="section-title">Interests</h2>
-      <article v-for="interest in profile.interests" :key="interest.title"
-               class="card interest" :data-tone="interest.tone">
-        <div>
-          <h3>{{ interest.title }}</h3>
-          <p>{{ interest.text }}</p>
-        </div>
-        <ul class="tags">
-          <li v-for="tag in interest.tags" :key="tag">{{ tag }}</li>
-        </ul>
-      </article>
+      <InfoCard v-for="interest in profile.interests" :key="interest.title" :item="interest" />
+    </section>
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">Projects</h2>
+      <InfoCard v-for="project in profile.projects" :key="project.title" :item="project" />
     </section>
   `,
 };

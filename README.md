@@ -4,7 +4,7 @@ A short professional profile with a collapsible section of my YouTube animations
 
 ## Edit the profile
 
-The headline, summary, interests and links are in `js/data/profile.js`.
+The headline, summary, interests, projects and links are in `js/data/profile.js`.
 
 ## Light and dark mode
 

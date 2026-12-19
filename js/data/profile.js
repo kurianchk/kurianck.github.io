@@ -1,5 +1,5 @@
-// The text at the top of the page, and the interest cards.
-//   tone  the card's colour: blue, orange, green or purple (defined in css/style.css)
+// The text at the top of the page, and the interest and project cards.
+//   tone  the card's colour: blue, orange, green, purple or pink (defined in css/style.css)
 
 export const profile = {
   name: 'Kurian C Kurian',
@@ -24,6 +24,15 @@ export const profile = {
       tone: 'green',
       text: 'Short animations that show what happens inside a device, step by step.',
       tags: ['3D animation', 'Visual explanation'],
+    },
+  ],
+  projects: [
+    {
+      title: 'Stock Recommender',
+      tone: 'pink',
+      text: 'Read-only MCP servers that give an AI assistant market and portfolio data from Fyers, plus news and Reddit opinion, so it can judge which stocks look underpriced or stretched.',
+      tags: ['Rust', 'Python', 'MCP servers', 'Fyers API', 'Google ADK', 'Gemini'],
+      link: { label: 'View on GitHub', url: 'https://github.com/kurianchk/stck_rcmndr' },
     },
   ],
   links: [
