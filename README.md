@@ -6,6 +6,10 @@ A short professional profile with a collapsible section of my YouTube animations
 
 The headline, summary, interests and links are in `js/data/profile.js`.
 
+## Light and dark mode
+
+The page follows the system setting, and the button in the top bar switches modes. Both sets of colours are at the top of `css/style.css`.
+
 ## Add a video
 
 Add an entry to `videos` in `js/data/videos.js` with the video's id, title, summary and chapters.

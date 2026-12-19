@@ -1,19 +1,22 @@
-/** The abstract and the list of professional interests. */
+/** The headline and abstract, followed by one card per professional interest. */
 export default {
   name: 'ProfileSummary',
   props: { profile: { type: Object, required: true } },
   template: `
-    <section class="about" aria-label="About">
-      <p>{{ profile.about }}</p>
-    </section>
-    <section class="interests" aria-labelledby="interests-title">
-      <h2 id="interests-title">Interests</h2>
-      <dl>
-        <div v-for="interest in profile.interests" :key="interest.title">
-          <dt>{{ interest.title }}</dt>
-          <dd>{{ interest.text }}</dd>
+    <h1>{{ profile.headline }}</h1>
+    <p class="about">{{ profile.about }}</p>
+    <section aria-labelledby="interests-title">
+      <h2 id="interests-title" class="section-title">Interests</h2>
+      <article v-for="interest in profile.interests" :key="interest.title"
+               class="card interest" :data-tone="interest.tone">
+        <div>
+          <h3>{{ interest.title }}</h3>
+          <p>{{ interest.text }}</p>
         </div>
-      </dl>
+        <ul class="tags">
+          <li v-for="tag in interest.tags" :key="tag">{{ tag }}</li>
+        </ul>
+      </article>
     </section>
   `,
 };
